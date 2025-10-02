@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwtxhlf4aas5s"]
+
+[ext_resource type="Script" uid="uid://ddbjw51xsnl3v" path="res://scenes/player_character.gd" id="1_rvslj"]
+[ext_resource type="Texture2D" uid="uid://coagcv2qv6ykj" path="res://icon.svg" id="2_0bbpv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgp6g"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvslj"]
+size = Vector2(1162, 20)
+
+[node name="Main" type="Node2D"]
+
+[node name="PlayerCharacter" type="CharacterBody2D" parent="."]
+position = Vector2(592, 576)
+script = ExtResource("1_rvslj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacter"]
+shape = SubResource("RectangleShape2D_sgp6g")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerCharacter"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_0bbpv")
+metadata/_edit_lock_ = true
+
+[node name="DashStateTimer" type="Timer" parent="PlayerCharacter"]
+wait_time = 0.1
+one_shot = true
+
+[node name="DashCooldownTimer" type="Timer" parent="PlayerCharacter"]
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2, 655)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/StaticBody2D"]
+position = Vector2(571, 0)
+shape = SubResource("RectangleShape2D_rvslj")
+metadata/_edit_lock_ = true
