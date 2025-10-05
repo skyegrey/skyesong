@@ -28,7 +28,15 @@ ui_dash={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="PlayerCollisionShape"
+2d_physics/layer_6="EnemyCollisionShape"
+2d_physics/layer_10="EnemyTerrainDetection"
+2d_physics/layer_11="TerrainCollisionShape"
+
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

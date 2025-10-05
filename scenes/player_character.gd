@@ -7,7 +7,7 @@ class_name PlayerCharacter extends CharacterBody2D
 # Properties
 @export var max_horizontal_movespeed = 400
 @export var movement_speed = 3500
-@export var jump_velocity = 500
+@export var jump_velocity = 675
 @export var gravity_velocity = 1000
 @export var fastfall_velocity = 100
 
@@ -55,8 +55,8 @@ func _apply_input_veloctiy(delta):
 	if Input.is_action_just_pressed("ui_jump"):
 		result_velocity.y = Vector2.UP.y * jump_velocity
 	
-	if Input.is_action_pressed("ui_down"):
-		result_velocity.y += fastfall_velocity
+	#if Input.is_action_pressed("ui_down"):
+		#result_velocity.y += fastfall_velocity
 	
 	if not is_on_floor():
 		result_velocity.y += gravity_velocity * delta
@@ -83,6 +83,11 @@ func _handle_horizontal_movement(delta, movement_direction, result_velocity):
 	
 		result_velocity.x += Vector2.RIGHT.x * movement_direction *\
 		 delta * movement_speed
+	else:
+		if result_velocity.x != 0 and is_on_floor():
+			result_velocity.x *= .9
+			if abs(result_velocity.x) <= 5:
+				result_velocity.x = 0
 	return result_velocity
 	
 func _apply_dash(movement_direction):
