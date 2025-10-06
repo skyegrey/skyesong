@@ -1,34 +1,85 @@
-[gd_scene load_steps=31 format=4 uid="uid://bwtxhlf4aas5s"]
+[gd_scene load_steps=38 format=4 uid="uid://bwtxhlf4aas5s"]
 
 [ext_resource type="Script" uid="uid://ddbjw51xsnl3v" path="res://scenes/player_character.gd" id="1_rvslj"]
-[ext_resource type="Texture2D" uid="uid://coagcv2qv6ykj" path="res://icon.svg" id="2_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://d2o0onti0hfjf" path="res://assets/sprite-sheets/player/idle-sheet.png" id="2_nxtc6"]
 [ext_resource type="Texture2D" uid="uid://1udsu60jxt0p" path="res://assets/tilesets/Caves_Ground.png" id="3_0bbpv"]
 [ext_resource type="Texture2D" uid="uid://dv32ejiiyn60o" path="res://assets/sprite-sheets/enemies/slimes/Slime_Attack.png" id="4_c01mt"]
 [ext_resource type="Script" uid="uid://fd7d86i4y5bp" path="res://scenes/enemy_node.gd" id="4_nxtc6"]
 [ext_resource type="Texture2D" uid="uid://drpvk1sjwlywy" path="res://assets/sprite-sheets/enemies/slimes/Slime_Idle.png" id="5_nxtc6"]
 [ext_resource type="Texture2D" uid="uid://brr6d61aynu3a" path="res://assets/sprite-sheets/enemies/slimes/Slime_Move.png" id="6_jlsqs"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgp6g"]
-size = Vector2(64, 64)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxtc6"]
+radius = 19.5
+height = 84.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlsqs"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa025"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36rkl"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs0b5"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ma7h6"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2s0e"]
+atlas = ExtResource("2_nxtc6")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gsxep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlsqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa025")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36rkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs0b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ma7h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2s0e")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rarhs"]
 texture = ExtResource("3_0bbpv")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 6:0/0 = 0
-6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 7:0/0 = 0
-7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.04577, 8, -3.14729, 8, 8, -8, 8)
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, 8, -3, 8, 8, -8, 8)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:1/0 = 0
@@ -568,17 +619,19 @@ size = Vector2(35, 24)
 [node name="Main" type="Node2D"]
 
 [node name="PlayerCharacter" type="CharacterBody2D" parent="."]
-position = Vector2(592, 576)
+position = Vector2(600, 700)
 collision_mask = 1024
 script = ExtResource("1_rvslj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacter"]
-shape = SubResource("RectangleShape2D_sgp6g")
+shape = SubResource("CapsuleShape2D_nxtc6")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="PlayerCharacter"]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_0bbpv")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayerCharacter"]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_gsxep")
+animation = &"idle"
+autoplay = "idle"
 metadata/_edit_lock_ = true
 
 [node name="DashStateTimer" type="Timer" parent="PlayerCharacter"]
@@ -588,19 +641,27 @@ one_shot = true
 [node name="DashCooldownTimer" type="Timer" parent="PlayerCharacter"]
 wait_time = 0.5
 
+[node name="Camera2D" type="Camera2D" parent="PlayerCharacter"]
+limit_left = -200
+limit_top = -10000
+limit_right = 10000
+limit_bottom = 850
+limit_smoothed = true
+position_smoothing_enabled = true
+
 [node name="Terrain" type="Node2D" parent="."]
 
 [node name="PlatformManager" type="Node2D" parent="Terrain"]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Terrain"]
 scale = Vector2(1.5, 1.5)
-tile_map_data = PackedByteArray("AAADABkAAAABAAAAAAADABoAAAABAAEAAAAEABkAAAACAAAAAAAEABoAAAACAAEAAAAFABkAAAADAAAAAAAFABoAAAADAAEAAAAGABkAAAAEAAAAAAAGABoAAAAEAAEAAAAHABkAAAAFAAAAAAAHABoAAAAFAAEAAAAIABkAAAAGAAAAAAAIABoAAAAGAAEAAAAJABkAAAABAAAAAAAJABoAAAABAAEAAAAKABkAAAACAAAAAAAKABoAAAACAAEAAAALABkAAAADAAAAAAALABoAAAADAAEAAAAMABkAAAAEAAAAAAAMABoAAAAEAAEAAAANABkAAAAFAAAAAAANABoAAAAFAAEAAAAOABkAAAAGAAAAAAAOABoAAAAGAAEAAAAPABkAAAABAAAAAAAPABoAAAABAAEAAAAQABkAAAACAAAAAAAQABoAAAACAAEAAAARABkAAAADAAAAAAARABoAAAADAAEAAAASABkAAAAEAAAAAAASABoAAAAEAAEAAAATABkAAAAFAAAAAAATABoAAAAFAAEAAAAUABkAAAAGAAAAAAAUABoAAAAGAAEAAAAVABkAAAABAAAAAAAVABoAAAABAAEAAAAWABkAAAACAAAAAAAWABoAAAACAAEAAAAXABkAAAADAAAAAAAXABoAAAADAAEAAAAYABkAAAAEAAAAAAAYABoAAAAEAAEAAAAZABkAAAAFAAAAAAAZABoAAAAFAAEAAAAaABkAAAAGAAAAAAAaABoAAAAGAAEAAAAbABkAAAABAAAAAAAbABoAAAABAAEAAAAcABkAAAACAAAAAAAcABoAAAACAAEAAAAdABkAAAADAAAAAAAdABoAAAADAAEAAAAeABkAAAAEAAAAAAAeABoAAAAEAAEAAAAfABkAAAAFAAAAAAAfABoAAAAFAAEAAAAgABkAAAAGAAAAAAAgABoAAAAGAAEAAAAhABkAAAABAAAAAAAhABoAAAABAAEAAAAiABkAAAACAAAAAAAiABoAAAACAAEAAAAjABkAAAADAAAAAAAjABoAAAADAAEAAAAkABkAAAAEAAAAAAAkABoAAAAEAAEAAAAlABkAAAAFAAAAAAAlABoAAAAFAAEAAAAmABkAAAAGAAAAAAAmABoAAAAGAAEAAAAnABkAAAABAAAAAAAnABoAAAABAAEAAAAoABkAAAACAAAAAAAoABoAAAACAAEAAAApABkAAAADAAAAAAApABoAAAADAAEAAAAqABkAAAAEAAAAAAAqABoAAAAEAAEAAAArABkAAAAFAAAAAAArABoAAAAFAAEAAAAsABkAAAAGAAAAAAAsABoAAAAGAAEAAAAKABMAAAAAAAAAAAAKABQAAAAAAAgAAAAKABUAAAAAAAkAAAALABMAAAABAAAAAAALABQAAAABAAgAAAALABUAAAABAAkAAAAMABMAAAACAAAAAAAMABQAAAACAAgAAAAMABUAAAACAAkAAAANABMAAAADAAAAAAANABQAAAADAAgAAAANABUAAAADAAkAAAAOABMAAAAEAAAAAAAOABQAAAAEAAgAAAAOABUAAAAEAAkAAAAPABMAAAAFAAAAAAAPABQAAAAFAAgAAAAPABUAAAAFAAkAAAAQABMAAAAGAAAAAAAQABQAAAAGAAgAAAAQABUAAAAGAAkAAAARABMAAAAHAAAAAAARABQAAAAHAAgAAAARABUAAAAHAAkAAAAfAA4AAAAAAAAAAAAfAA8AAAAAAAgAAAAfABAAAAAAAAkAAAAgAA4AAAABAAAAAAAgAA8AAAABAAgAAAAgABAAAAABAAkAAAAhAA4AAAACAAAAAAAhAA8AAAACAAgAAAAhABAAAAACAAkAAAAiAA4AAAADAAAAAAAiAA8AAAADAAgAAAAiABAAAAADAAkAAAAjAA4AAAAEAAAAAAAjAA8AAAAEAAgAAAAjABAAAAAEAAkAAAAkAA4AAAAFAAAAAAAkAA8AAAAFAAgAAAAkABAAAAAFAAkAAAAlAA4AAAAGAAAAAAAlAA8AAAAGAAgAAAAlABAAAAAGAAkAAAAmAA4AAAAHAAAAAAAmAA8AAAAHAAgAAAAmABAAAAAHAAkAAAASAAcAAAAAAAAAAAASAAgAAAAAAAgAAAASAAkAAAAAAAkAAAATAAcAAAABAAAAAAATAAgAAAABAAgAAAATAAkAAAABAAkAAAAUAAcAAAACAAAAAAAUAAgAAAACAAgAAAAUAAkAAAACAAkAAAAVAAcAAAADAAAAAAAVAAgAAAADAAgAAAAVAAkAAAADAAkAAAAWAAcAAAAEAAAAAAAWAAgAAAAEAAgAAAAWAAkAAAAEAAkAAAAXAAcAAAAFAAAAAAAXAAgAAAAFAAgAAAAXAAkAAAAFAAkAAAAYAAcAAAAGAAAAAAAYAAgAAAAGAAgAAAAYAAkAAAAGAAkAAAAZAAcAAAAHAAAAAAAZAAgAAAAHAAgAAAAZAAkAAAAHAAkAAAA=")
+tile_map_data = PackedByteArray("AAADACAAAAABAAAAAAADACEAAAABAAEAAAAEACAAAAACAAAAAAAEACEAAAACAAEAAAAFACAAAAADAAAAAAAFACEAAAADAAEAAAAGACAAAAAEAAAAAAAGACEAAAAEAAEAAAAHACAAAAAFAAAAAAAHACEAAAAFAAEAAAAIACAAAAAGAAAAAAAIACEAAAAGAAEAAAAJACAAAAABAAAAAAAJACEAAAABAAEAAAAKACAAAAACAAAAAAAKACEAAAACAAEAAAALACAAAAADAAAAAAALACEAAAADAAEAAAAMACAAAAAEAAAAAAAMACEAAAAEAAEAAAANACAAAAAFAAAAAAANACEAAAAFAAEAAAAOACAAAAAGAAAAAAAOACEAAAAGAAEAAAAPACAAAAABAAAAAAAPACEAAAABAAEAAAAQACAAAAACAAAAAAAQACEAAAACAAEAAAARACAAAAADAAAAAAARACEAAAADAAEAAAASACAAAAAEAAAAAAASACEAAAAEAAEAAAATACAAAAAFAAAAAAATACEAAAAFAAEAAAAUACAAAAAGAAAAAAAUACEAAAAGAAEAAAAVACAAAAABAAAAAAAVACEAAAABAAEAAAAWACAAAAACAAAAAAAWACEAAAACAAEAAAAXACAAAAADAAAAAAAXACEAAAADAAEAAAAYACAAAAAEAAAAAAAYACEAAAAEAAEAAAAZACAAAAAFAAAAAAAZACEAAAAFAAEAAAAaACAAAAAGAAAAAAAaACEAAAAGAAEAAAAbACAAAAABAAAAAAAbACEAAAABAAEAAAAcACAAAAACAAAAAAAcACEAAAACAAEAAAAdACAAAAADAAAAAAAdACEAAAADAAEAAAAeACAAAAAEAAAAAAAeACEAAAAEAAEAAAAfACAAAAAFAAAAAAAfACEAAAAFAAEAAAAgACAAAAAGAAAAAAAgACEAAAAGAAEAAAAhACAAAAABAAAAAAAhACEAAAABAAEAAAAiACAAAAACAAAAAAAiACEAAAACAAEAAAAjACAAAAADAAAAAAAjACEAAAADAAEAAAAkACAAAAAEAAAAAAAkACEAAAAEAAEAAAAlACAAAAAFAAAAAAAlACEAAAAFAAEAAAAmACAAAAAGAAAAAAAmACEAAAAGAAEAAAAnACAAAAABAAAAAAAnACEAAAABAAEAAAAoACAAAAACAAAAAAAoACEAAAACAAEAAAApACAAAAADAAAAAAApACEAAAADAAEAAAAqACAAAAAEAAAAAAAqACEAAAAEAAEAAAArACAAAAAFAAAAAAArACEAAAAFAAEAAAAsACAAAAAGAAAAAAAsACEAAAAGAAEAAAD+/yAAAAABAAAAAAD+/yEAAAABAAEAAAD//yAAAAACAAAAAAD//yEAAAACAAEAAAAAACAAAAADAAAAAAAAACEAAAADAAEAAAABACAAAAAEAAAAAAABACEAAAAEAAEAAAACACAAAAAFAAAAAAACACEAAAAFAAEAAAAtACAAAAABAAAAAAAtACEAAAABAAEAAAAuACAAAAACAAAAAAAuACEAAAACAAEAAAAvACAAAAADAAAAAAAvACEAAAADAAEAAAAwACAAAAAEAAAAAAAwACEAAAAEAAEAAAAxACAAAAAFAAAAAAAxACEAAAAFAAEAAAAIABgAAAAAAAAAAAAIABkAAAAAAAgAAAAIABoAAAAAAAkAAAAJABgAAAABAAAAAAAJABkAAAABAAgAAAAJABoAAAABAAkAAAAKABgAAAACAAAAAAAKABkAAAACAAgAAAAKABoAAAACAAkAAAALABgAAAADAAAAAAALABkAAAADAAgAAAALABoAAAADAAkAAAAMABkAAAAEAAgAAAAMABoAAAAEAAkAAAANABkAAAAFAAgAAAANABoAAAAFAAkAAAAOABgAAAAGAAAAAAAOABkAAAAGAAgAAAAOABoAAAAGAAkAAAAPABgAAAAHAAAAAAAPABkAAAAHAAgAAAAPABoAAAAHAAkAAAAfABMAAAAAAAAAAAAfABQAAAAAAAgAAAAfABUAAAAAAAkAAAAgABMAAAABAAAAAAAgABQAAAABAAgAAAAgABUAAAABAAkAAAAhABMAAAACAAAAAAAhABQAAAACAAgAAAAhABUAAAACAAkAAAAiABMAAAADAAAAAAAiABQAAAADAAgAAAAiABUAAAADAAkAAAAjABMAAAAEAAAAAAAjABQAAAAEAAgAAAAjABUAAAAEAAkAAAAkABMAAAAFAAAAAAAkABQAAAAFAAgAAAAkABUAAAAFAAkAAAAlABMAAAAGAAAAAAAlABQAAAAGAAgAAAAlABUAAAAGAAkAAAAmABMAAAAHAAAAAAAmABQAAAAHAAgAAAAmABUAAAAHAAkAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAgAAAAAAA4AAAAAAAkAAAABAAwAAAABAAAAAAABAA0AAAABAAgAAAABAA4AAAABAAkAAAACAAwAAAACAAAAAAACAA0AAAACAAgAAAACAA4AAAACAAkAAAADAAwAAAADAAAAAAADAA0AAAADAAgAAAADAA4AAAADAAkAAAAEAAwAAAAEAAAAAAAEAA0AAAAEAAgAAAAEAA4AAAAEAAkAAAAFAAwAAAAFAAAAAAAFAA0AAAAFAAgAAAAFAA4AAAAFAAkAAAAGAAwAAAAGAAAAAAAGAA0AAAAGAAgAAAAGAA4AAAAGAAkAAAAHAAwAAAAHAAAAAAAHAA0AAAAHAAgAAAAHAA4AAAAHAAkAAAAMABgAAAAEAAAAAAANABgAAAAFAAAAAAA=")
 tile_set = SubResource("TileSet_vcsgt")
 
 [node name="EnemyManager" type="Node2D" parent="."]
 
-[node name="EnemyNode" type="RigidBody2D" parent="EnemyManager"]
-position = Vector2(340, 453)
+[node name="EnemyNode" type="CharacterBody2D" parent="EnemyManager"]
+position = Vector2(306, 572)
 collision_layer = 32
 collision_mask = 1024
 script = ExtResource("4_nxtc6")
@@ -610,7 +671,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xa025")
 animation = &"walking"
 autoplay = "walking"
-frame_progress = 0.463814
+frame_progress = 0.743068
 offset = Vector2(0, -11)
 metadata/_edit_lock_ = true
 
@@ -620,7 +681,7 @@ shape = SubResource("RectangleShape2D_36rkl")
 metadata/_edit_lock_ = true
 
 [node name="RightPlatformDetection" type="Area2D" parent="EnemyManager/EnemyNode"]
-position = Vector2(17, 10)
+position = Vector2(27, 20)
 collision_layer = 512
 collision_mask = 1024
 
@@ -629,10 +690,10 @@ shape = SubResource("RectangleShape2D_jlsqs")
 metadata/_edit_lock_ = true
 
 [node name="LeftPlatformDetection" type="Area2D" parent="EnemyManager/EnemyNode"]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 512
+collision_mask = 1024
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyManager/EnemyNode/LeftPlatformDetection"]
-position = Vector2(-18, 10)
+position = Vector2(-28, 20)
 shape = SubResource("RectangleShape2D_q8u5g")

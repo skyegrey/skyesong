@@ -3,6 +3,7 @@ class_name PlayerCharacter extends CharacterBody2D
 # Children References
 @onready var dash_state_timer = $DashStateTimer
 @onready var dash_cooldown_timer = $DashCooldownTimer
+@onready var animated_sprite_2d = $AnimatedSprite2D
 
 # Properties
 @export var max_horizontal_movespeed = 400
@@ -14,6 +15,8 @@ class_name PlayerCharacter extends CharacterBody2D
 # Enums
 enum State {
 	IDLE,
+	JUMPING,
+	FALLING,
 	DASHING
 }
 
@@ -66,6 +69,7 @@ func _apply_input_veloctiy(delta):
 			Vector2(-max_horizontal_movespeed, -INF),
 			Vector2(max_horizontal_movespeed, INF)
 		)
+	_check_sprite_orientation(result_velocity)
 	set_velocity(result_velocity)
 	move_and_slide()
 
@@ -98,3 +102,6 @@ func _apply_dash(movement_direction):
 	
 func _set_dash_cooldown():
 	dash_cooldown_timer.start()
+
+func _check_sprite_orientation(velocity: Vector2):
+	animated_sprite_2d.flip_h = velocity.x < 0
